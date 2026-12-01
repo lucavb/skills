@@ -57,7 +57,7 @@ npx skills add lucavb/skills --skill review-tribunal \
 | `ticket-to-pr-pipeline` | End-to-end Jira ticket flow with plan, build, review-core, and PR | [README](skills/ticket-to-pr-pipeline/README.md) |
 | `review-tribunal` | PR, related-PR set, or local-diff review — intake, review-core, target-specific delivery | [README](skills/review-tribunal/README.md) |
 | `refining-jira-tickets` | Pre-scrum refinement — trace codebase, spot plot holes, comment on Jira | [README](skills/refining-jira-tickets/README.md) |
-| `renovate-librarian` | Renovate dashboard queue — inventory, apply, per-update verify, close out | [README](skills/renovate-librarian/README.md) |
+| `renovate-librarian` | Renovate queue — inventory, lap per update, automation for apply/verify, close out | [README](skills/renovate-librarian/README.md) |
 | `scrum-next` | Next-work triage — sprint item, own-PR updates, or PR review with evidence | [README](skills/scrum-next/README.md) |
 | `story-point-estimation` | Size Jira tickets by benchmarking done work with SP set | [README](skills/story-point-estimation/README.md) |
 | `atlassian-jira-adf-formatting` | ADF round-trip for Jira story tables with bulleted Requirements/AC cells | [README](skills/atlassian-jira-adf-formatting/README.md) |

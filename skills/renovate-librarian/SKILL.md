@@ -1,42 +1,66 @@
 ---
 name: renovate-librarian
-description: Work through Renovate dashboards, branches, and dependency updates, including consumer impact and per-update verification.
+description: >-
+  Renovate queue — inventory the dashboard, ledger every proposal, one lap per
+  update through verify. Use when clearing or maintaining a Renovate dashboard,
+  open dependency PRs, or cherry-picking Renovate commits.
 ---
 
 # Renovate librarian
 
-Maintain a repository's Renovate dependency queue. Follow the user's exclusions, release decisions, required checks, and Git instructions throughout the run.
+Clear a repository's Renovate queue. Obey user exclusions, required checks, and Git instructions for the run.
 
 ## Inventory
 
-1. Inspect the current branch, working tree, package manager, repository instructions, and validation commands. Preserve existing work and note anything that changes project discovery or validation. Run the required checks as a baseline; investigate failures before attributing them to an update.
-2. Discover and read the entire Renovate dashboard, open Renovate PRs and their branches. Use GitHub MCP when available; fall back to another authorized read-only GitHub interface if needed. Record each proposal's package, current and target versions, group, branch/commit, status, and whether it is already present locally. The dashboard describes remote state, which may differ from this branch.
-3. Keep a ledger covering open PRs, rate-limited proposals, pending checks, blocked or edited branches, and major updates. Distinguish missing branches from unavailable GitHub access. Respect pending checks and Renovate policy; ask before bypassing a gate or changing dashboard controls. Never trigger a rebase of an edited Renovate branch without explicit authorization.
-4. Order actionable work by security relevance, scope, and risk: start with small compatible changes, then grouped and major migrations. A minor version can contain breaking changes. Reassess the queue as upstream and local state change.
+1. Read branch, working tree, package manager, repo instructions, and validation commands from the environment. Preserve existing work. Run required checks as **baseline**; attribute failures to baseline or the lap, not both.
+2. Read the full Renovate dashboard and every open Renovate PR and branch (GitHub MCP, or another authorized read-only GitHub interface). On the **ledger**, record per proposal: package, current and target versions, group, branch/commit, status, local presence. Dashboard state may differ from this branch.
+3. Extend the **ledger** with rate limits, pending checks, edited branches, and majors. Respect pending checks and Renovate policy. Ask before bypassing a gate, changing dashboard controls, or rebasing an edited branch.
+4. Order the queue: security first, then small compatible bumps, groups, majors. Reassess when dashboard or tree state shifts.
 
-**Done:** every dashboard entry is accounted for as applied, actionable, excluded, superseded, or blocked, with the reason and source.
+**Done:** every dashboard entry is applied, actionable, excluded, superseded, or blocked — each with reason and source on the **ledger**.
 
-## Research and apply
+## Lap
 
-For each update or Renovate group:
+One **lap** per update or Renovate group, in queue order: research → apply → fix → verify → commit. **Pipeline** the queue: research the next lap during the current verify; apply the next after the current commit. One independently reviewable commit per lap.
 
-1. Inspect the actual commit and diff, current manifests, lockfile, release notes, and relevant upstream migration guidance. Use GitHub MCP and web search when available; prefer official sources. Find relevant consuming repositories and inspect their manifests and usage to gauge migration effort and runtime risks. Consumer upgrades are not by themselves a reason to block an update; distinguish coordinated changes from an unresolved behavior or security decision.
-2. Cherry-pick existing Renovate commits when requested, preserving their authorship. If a dashboard proposal has no commit, ask before applying it directly. Align root and affected package dependency and peer declarations, retaining dependency kinds and Renovate groups. Use the repository's package manager to regenerate its lockfile and review the diff; follow its versioning and release policy.
-3. Implement and test required compatibility changes. Check published peer contracts and release implications, not only local compilation. Do not silently drop behavior, bypass declared incompatibilities, or invent an authentication or security design; surface decisions that need an owner.
-4. Keep each update independently reviewable. Follow repository commit conventions and the applicable commit-message workflow. Ask before changing signing requirements or rewriting history; use command-scoped settings if an unsigned commit is authorized. Do not modify external repositories or dashboard controls without authorization.
+### Research
 
-**Done:** the intended package and consumer-contract changes are accounted for in the diff, with upstream sources and outstanding coordination recorded.
+Read release notes or changelog for every version from current through target. Pull migration guides for majors and peer-contract changes. Prefer official sources. Grep this repo and relevant consumers for each breaking, deprecated, or behavior-changing entry.
 
-## Verify each update
+**Done:** every version in the range has a cited source; every flagged entry has a usage finding; the lap has a **verdict** — *apply*, *apply with fix* (fix named), or *block* (owner decision named). Unreachable source → *block*.
 
-Run the user's required quality and test commands for **each** update, not just once for a batch. Discover the repository's install, build, and check commands and how they select affected projects; ensure each run includes the update being tested. Add focused uncached tests, builds, artifact checks, or consumer integration checks for the changed boundary.
+### Apply
 
-Capture commands, results, cache hits, and limitations in the ledger. An affected run, cached task, empty test target, or mocked integration is not evidence of full-workspace or device behavior. A later checkout does not validate an earlier dependency state: use a matching isolated checkout when retrospective validation is needed.
+Cherry-pick the Renovate commit with authorship preserved. Ask before applying a dashboard row with no commit. Align manifests, retain kinds and groups, regenerate the lockfile, review the lockfile diff.
 
-If a check fails or times out, reproduce and compare against the pre-update state; diagnose environment, network, and baseline failures separately from regressions. Use the existing proxy environment when necessary without printing credentials. Apply a narrowly justified fix and rerun the failing and required checks. Stop that update if its result cannot be established; do not report it as passing or proceed past an unresolved regression.
+**Done:** tree matches the lap's target versions; lockfile regenerated and reviewed.
 
-**Done:** every applied update has passing quality and test evidence for its own state, relevant focused checks, or an explicit failure/blocker.
+### Fix
+
+Land the compatibility change Research named; keep it in the lap's commit. Flag owner decisions (auth, security design, declared incompatibility). Read peer contracts and release implications, not compile alone.
+
+**Done:** named fixes present in the working tree, or none were required by the **verdict**.
+
+### Verify
+
+Run the repo's full quality and test commands **uncached** on this lap's commit state. Add focused checks for boundaries Research flagged. Record commands, results, and limits on the **ledger**. Prove each lap at its own revision (isolated checkout when validating an earlier commit).
+
+On **red**, stop the lap: reproduce, compare to **baseline**, separate environment and baseline from regression, apply a narrow fix, rerun.
+
+**Done:** this lap's state is green on required checks, or the update is **blocked** with a diagnosed failure on the **ledger**.
+
+### Commit
+
+Reach [writing-commit-messages](../writing-commit-messages/SKILL.md) when the repo documents a commit workflow. Body: research findings and usage checked. Footer: one-line abstract per changelog or release URL cited in Research. Ask before changing signing or rewriting history.
+
+**Done:** lap commit on the branch with message and sources per repo convention.
+
+## Automation
+
+Script lap mechanics — bump or cherry-pick, lockfile regen, check suite, commit. One researched update per invocation; halt on first **red** with the tree left in that failing state. Research, **verdict**, and fix design stay with the agent.
 
 ## Close out
 
-Run combined validation over the full change range, review the final diff and Git status, and preserve pre-existing untracked files. Report applied updates with commits and checks; list every remaining proposal with its reason, including user exclusions, pending checks, unsupported combinations, and migrations requiring coordination. Call out untested consumer, browser, native-device, live-service, and release behavior. Do not push, publish, or change other repositories unless requested.
+Run combined validation across the full change range. Review final diff and `git status`; preserve pre-existing untracked files. Report applied updates (commits, checks) and every remaining proposal with reason. Note untested consumer, browser, device, live-service, and release behavior. Push, publish, and cross-repo changes only when requested.
+
+**Done:** report delivered; **ledger** reconciled with the dashboard.
