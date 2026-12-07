@@ -42,12 +42,19 @@ Diff source: {EXACT_PR_RANGE_COMMIT_OR_WORKTREE_SOURCE}
 Working-tree components: {STAGED | UNSTAGED | UNTRACKED | NONE}
 Commands: {EXACT_READ_ONLY_SOURCE_COMMANDS}
 Changed files: {DEDUPLICATED_LIST}
+Standards sources: {DISCOVERED_PATHS | NONE}
 Commits in range: {COUNT | 0}
 Commit SHAs: {LIST | N/A}
 Commit commands: {commands that produced the list | N/A}
 ```
 
 The three source fields are `N/A` for `local-diff` (its tree is read in place); for a GitHub PR, [PR-SOURCE.md](../review-tribunal/PR-SOURCE.md) defines them. Several PRs reviewed together carry one manifest each: [REVIEW-SET.md](REVIEW-SET.md).
+
+## Standards discovery
+
+When the parent did not already populate `Standards sources`, discover per [DOCUMENTED-STANDARDS.md](DOCUMENTED-STANDARDS.md#discovery) and write paths on the manifest before Step 1. [review-tribunal](../review-tribunal/SKILL.md) usually does this in Step 2.
+
+**Completion criterion:** `Standards sources` is set (`NONE` or a verified path list).
 
 ## Step 1 — Blind critics
 
@@ -57,11 +64,11 @@ Details: [BLIND-REVIEW.md](BLIND-REVIEW.md).
 
 - Pick distinct lenses from the roster; floor ≥2 independent critics.
 - **Alternatives critic is required** for `mode: review`; default for `mode: implement` unless diff is trivial (note skip on scorecard).
-- For substantive changes in either mode, spawn a separate **Operational Reviewer** concurrently with the other critics using [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md). Skip only a truly trivial change and record the reason on the scorecard.
+- For substantive changes in either mode, spawn separate **Operational Reviewer** and **Documented standards** subagents concurrently with the other critics — [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md), [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md). Skip either only for a truly trivial change and record the reason on the scorecard.
 - Manifest lists commits → spawn hygiene critic per [COMMIT-HYGIENE.md](COMMIT-HYGIENE.md).
 - Paste [EXPLORATION.md](EXPLORATION.md) rules into every subagent prompt.
 
-**Completion criterion:** ≥2 independent reviews with distinct lenses returned; for a substantive change, the Operational Reviewer has returned a review, or a truly trivial skip has a scorecard reason; wrong-diff reviews are discarded; skipped roster lenses are noted with reason. A review set meets this per item ([REVIEW-SET.md](REVIEW-SET.md)).
+**Completion criterion:** ≥2 independent reviews with distinct lenses returned; for a substantive change, Operational Reviewer and documented-standards critics have returned, or a truly trivial skip has a scorecard reason for each skipped default critic; wrong-diff reviews are discarded; skipped roster lenses are noted with reason. A review set meets this per item ([REVIEW-SET.md](REVIEW-SET.md)).
 
 ## Step 2 — First tribunal
 
@@ -97,7 +104,8 @@ Re-adjudicate after validators return. Overturn freely when evidence wins.
 ## Checklist
 
 ```
-- [ ] Blind critics (≥2 distinct lenses; Operational Reviewer report returned or trivial-skip reason; alternatives per mode; hygiene run or skip noted)
+- [ ] Standards discovery (`Standards sources` on manifest)
+- [ ] Blind critics (≥2 distinct lenses; Operational Reviewer and documented-standards returned or trivial-skip reasons; alternatives per mode; hygiene run or skip noted)
 - [ ] First tribunal scorecard
 - [ ] Adversarial validation + revised scorecard
 - [ ] Parent handoff (target-specific review delivery or implement fixes)

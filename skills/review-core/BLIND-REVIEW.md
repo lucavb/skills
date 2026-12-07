@@ -8,12 +8,15 @@ The table below is a **roster**, not a mandatory checklist. It shows what is *po
 
 **Operational Reviewer is a separate default critic.** For substantive changes in either mode, spawn its own blind subagent in parallel with the other critics. Skip it only for a truly trivial change and record the reason on the scorecard. Use the dedicated [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md) prompt; do not fold this role into another critic.
 
+**Documented standards is a separate default critic** on the **documented-standards** axis. For substantive changes in either mode, spawn its own blind subagent in parallel with the other critics. Skip it only for a truly trivial change and record the reason on the scorecard. Use [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md); do not fold repo standards or the **smell baseline** into Code quality.
+
 ## Roster
 
 | Lens | Focus |
 |------|--------|
 | **Security** | AuthZ bypass, IDOR, token/identity binding, privilege escalation, blast-radius changes, multi-tenant ambiguity |
-| **Code quality** | Clarity, types, error handling, transactions, nesting, naming that will rot, dead paths |
+| **Code quality** | Clarity, types, error handling, transactions, nesting, dead paths — not repo documented standards (see Documented standards) |
+| **Documented standards** | Discovered repo standards + smell baseline; dedicated [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md) |
 | **Bug introduction** | Regressions vs base, false branches of new conditions, races, soft-delete / restore asymmetry, silent data inconsistency |
 | **Consistency** | Sibling flows, divergent predicates for the same concept, missing events/permissions siblings have |
 | **Testing** | Coverage vs AC, mocks that fake success, untested false branches, e2e that never hits the new path |

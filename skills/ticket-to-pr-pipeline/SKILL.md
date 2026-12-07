@@ -53,6 +53,7 @@ Run [review-core](../review-core/SKILL.md) Steps 1–3 with **`mode: implement`*
 - Pointers to sibling/reference implementations in the repo
 - Instruction: be skeptical; severity-tag findings; assume the fix may be wrong
 - Hygiene critic when manifest lists commits — [review-core/COMMIT-HYGIENE.md](../review-core/COMMIT-HYGIENE.md)
+- Documented-standards critic for substantive changes — [review-core/DOCUMENTED-STANDARDS.md](../review-core/DOCUMENTED-STANDARDS.md)
 
 **Withhold from critics:** implementer rationale, plan-file reasoning, chosen-approach narrative — see [review-core/BLIND-REVIEW.md](../review-core/BLIND-REVIEW.md). Tribunal alternatives: [review-core/ALTERNATIVES.md](../review-core/ALTERNATIVES.md).
 

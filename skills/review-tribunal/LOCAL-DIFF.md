@@ -53,8 +53,9 @@ Critic output that addresses files or revisions outside the manifest is a wrong-
 The revised adversarial scorecard is the final review artifact. Anchor each remaining Hold to the reviewed diff with a file and line region. Include:
 
 1. Source manifest.
-2. Holds ordered by severity, each with evidence, impact, and recommendation.
-3. Rejected, deferred, downgraded, and overturned findings as the audit trail.
-4. Counts by final verdict and residual risks.
+2. **`## Documented standards`** — adjudicated **Holds** (and material **Defer** notes) tagged `Axis: documented-standards`, by severity. Do not rerank against other lenses; axis separation matches [DOCUMENTED-STANDARDS.md](../review-core/DOCUMENTED-STANDARDS.md). Omit the section when that axis has no material findings.
+3. Holds on all lenses ordered by severity, each with evidence, impact, and recommendation.
+4. Rejected, deferred, downgraded, and overturned findings as the audit trail.
+5. Counts by final verdict and residual risks.
 
 **Completion criterion:** every material critic finding is traceable from initial claim to final verdict, and every remaining Hold cites evidence inside the source manifest.

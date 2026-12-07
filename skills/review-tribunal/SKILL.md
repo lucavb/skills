@@ -42,10 +42,11 @@ For `local-diff`, follow [LOCAL-DIFF.md](LOCAL-DIFF.md). Its source manifest is 
 4. Skim entrypoint routing, sibling implementations, and prior art on the base — facts only, not author intent.
 5. When the target has commits, include commit SHAs in the source manifest.
 6. If PR/ticket metadata references an upstream/downstream PR, shared event/API/schema, or dependency snapshot, read the linked contract and at least one consumer before making a semantic or compatibility finding; do not substitute ticket shorthand or PR rationale for the contract.
+7. Discover **documented-standards** sources per [DOCUMENTED-STANDARDS.md](../review-core/DOCUMENTED-STANDARDS.md#discovery); set `Standards sources` on each manifest and list paths in the intel brief.
 
 A review set gathers this once for all items ([PR-SET.md](PR-SET.md#shared-context)).
 
-**Completion criterion:** ticket/AC (or explicitly N/A), sibling paths (or N/A), linked sources inspected (or N/A with reason), and a factual intel brief are ready for critic prompts.
+**Completion criterion:** ticket/AC (or explicitly N/A), sibling paths (or N/A), linked sources inspected (or N/A with reason), `Standards sources` on each manifest, and a factual intel brief are ready for critic prompts.
 
 ### 3–5. Review core (`mode: review`)
 
@@ -57,7 +58,7 @@ Inputs to pass (per item for a review set — [review-core/REVIEW-SET.md](../rev
 - Intel brief from Step 2
 - Sibling repo paths (local Read preferred)
 
-**Alternatives critic is required** — reviews must surface cleaner, simpler, or more consistent implementations, not just bugs. **Hygiene critic** when manifest lists commits — [review-core/COMMIT-HYGIENE.md](../review-core/COMMIT-HYGIENE.md). See [review-core/BLIND-REVIEW.md](../review-core/BLIND-REVIEW.md) and [review-core/ALTERNATIVES.md](../review-core/ALTERNATIVES.md).
+**Alternatives critic is required** — reviews must surface cleaner, simpler, or more consistent implementations, not just bugs. **Documented standards critic** for substantive changes — [review-core/DOCUMENTED-STANDARDS-CRITIC.md](../review-core/DOCUMENTED-STANDARDS-CRITIC.md). **Hygiene critic** when manifest lists commits — [review-core/COMMIT-HYGIENE.md](../review-core/COMMIT-HYGIENE.md). See [review-core/BLIND-REVIEW.md](../review-core/BLIND-REVIEW.md) and [review-core/ALTERNATIVES.md](../review-core/ALTERNATIVES.md).
 
 Publish scorecards to the user after tribunal and adversarial validation. Delivery begins only after the revised scorecard.
 
@@ -81,8 +82,8 @@ For `github-pr`, release every source this review created per [PR-SOURCE.md](PR-
 
 ```
 - [ ] Target selected; exact diff source recorded
-- [ ] Ticket/AC + sibling paths + intel brief
-- [ ] review-core: blind critics (≥2 lenses; alternatives required; hygiene run or skip noted)
+- [ ] Ticket/AC + sibling paths + intel brief + Standards sources
+- [ ] review-core: blind critics (≥2 lenses; alternatives required; documented-standards critic or trivial skip; hygiene run or skip noted)
 - [ ] review-core: first tribunal scorecard
 - [ ] review-core: adversarial validation + revised scorecard
 - [ ] Target-specific delivery complete

@@ -39,6 +39,8 @@ Verify with **Read** / **Grep** / **Glob** before ruling — not shell `find`/`r
 
 Review set: each finding belongs to one item — [REVIEW-SET.md](REVIEW-SET.md#attribution).
 
+Preserve `Axis: documented-standards` on scorecard rows when the finding carries it — [DOCUMENTED-STANDARDS.md](DOCUMENTED-STANDARDS.md).
+
 ## Common Reject patterns
 
 - Finding assumes an entrypoint the product never uses (e.g. onboarding redirect for farm collaborator emails).
