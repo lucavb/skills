@@ -23,4 +23,4 @@ When you want every dashboard entry accounted for and every applied bump verifie
 
 - GitHub MCP or authorized read-only GitHub access (`gh` is a common fallback)
 - Package manager and the repo's documented check commands
-- Optional: [writing-commit-messages](../writing-commit-messages/README.md) when commits follow a documented workflow
+- [writing-commit-messages](../writing-commit-messages/README.md) before each commit
