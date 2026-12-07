@@ -6,7 +6,7 @@ Renovate dashboards stack grouped PRs, rate limits, pending checks, and majors. 
 
 ## What it does
 
-- **Inventory** — baseline checks, full dashboard read, **ledger** with a disposition for every row
+- **Inventory** — full-command **baseline** (repair and separate commit before laps when fixable), dashboard read, **ledger** with a disposition for every row
 - **Lap** — research → apply → fix → verify → commit per update; **pipeline** the next research while the current lap verifies
 - **Automation** — scripted apply/verify/commit; halts on **red**; agent keeps research, **verdict**, and fix design
 - **Close out** — combined validation and a report of landed vs remaining work

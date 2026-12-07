@@ -12,10 +12,20 @@ Clear a repository's Renovate queue, not just inventory it. Deliver the eligible
 
 ## Inventory
 
-1. Read branch, working tree, package manager, repo instructions, and validation commands from the environment. Preserve existing work; use the requested branch or create a local branch from the requested base. Run required checks as **baseline**; attribute failures to baseline or the lap, not both. Diagnose and repair a baseline defect within the requested scope, verify the fix, and land the baseline fix as a separate commit before dependent laps. A red baseline is not a reason to stop at inventory. If the fix is out of scope or unavailable, continue independent research and other permissible work; report the inherited failure without waiving required gates or claiming green.
-2. Read the full Renovate dashboard and every open Renovate PR and branch (GitHub MCP, or another authorized read-only GitHub interface). On the **ledger**, record per proposal: package, current and target versions, group, branch/commit, status, local presence. Dashboard state may differ from this branch.
-3. Extend the **ledger** with rate limits, checks, edited branches, and majors. Distinguish failed, pending and absent checks; a failure reproduced on the baseline is not a pending check. Diagnose it and verify the repaired local revision. Respect genuine pending checks and Renovate policy. Ask before bypassing a gate, changing dashboard controls, or rebasing an edited branch.
-4. Order the queue: security first, then small compatible bumps, groups, majors. Respect dependencies between laps so each revision can build and the resulting commit chain can be cherry-picked in order. Reassess when dashboard or tree state shifts.
+1. **Environment** — Read branch, working tree, package manager, repo instructions, and repo-documented validation commands from the environment. Use the requested branch or create a local branch from the requested base. Preserve existing work: keep untracked and WIP files; do not discard the user's tree. Fixing tracked files the checks need (including config such as ignore lists) is in scope for **baseline** repair.
+2. **Baseline run** — Run those commands **uncached**, with the same argv the repo defines. Record commands and outcome on the **ledger**. Attribute each failure to **baseline** or a **lap**, not both; attribution is **ledger** bookkeeping only and does not waive repair or full commands.
+3. **Baseline repair** — On **red**, diagnose. A fixable defect within requested scope: repair, re-run the same full commands, and land a separate commit before lap 1. Run the repo's documented check commands verbatim — same scripts, flags, and scope CI uses; narrowing invocation (script edits, env shortcuts, glob excludes, filters) to force **green** is out of scope. A **red** baseline is not a reason to stop inventory; fix first when you can, then continue dashboard and **ledger** work.
+4. **If truly blocked** — Only when the fix is explicitly out of scope or unavailable (name the blocker on the **ledger**): continue independent research and other permissible inventory work; report the inherited **red**; do not waive gates or claim **green**. Pre-existing or unrelated to Renovate is not out of scope by itself.
+5. Read the full Renovate dashboard and every open Renovate PR and branch (GitHub MCP, or another authorized read-only GitHub interface). On the **ledger**, record per proposal: package, current and target versions, group, branch/commit, status, local presence. Dashboard state may differ from this branch.
+6. Extend the **ledger** with rate limits, checks, edited branches, and majors. Distinguish failed, pending and absent checks; a failure reproduced on the **baseline** is not a pending check — follow **Baseline repair**. Respect genuine pending checks and Renovate policy. Ask before bypassing a gate, changing dashboard controls, or rebasing an edited branch.
+7. Order the queue: security first, then small compatible bumps, groups, majors. Respect dependencies between laps so each revision can build and the resulting commit chain can be cherry-picked in order. Reassess when dashboard or tree state shifts.
+
+### Baseline checks
+
+- Run the full surface the repo's documented commands define; claim **green** only when that full run passes.
+- Missing tooling: restore or install per repo docs. A smaller or alternate command is a substitute only when it covers the same requirement, policy permits it, and the user authorizes when required; otherwise record **unavailable** and **block**.
+- **green** — full required commands passed. **partial** — subset or filtered run; state what was omitted; report **partial**, never **green**. **red**, **blocked**, and **unavailable** per **Verify**.
+- **Verify** and **Close out** use the same vocabulary and full commands.
 
 **Done:** every dashboard entry is applied, actionable, excluded, superseded, or blocked — each with reason and source on the **ledger**.
 
@@ -43,11 +53,11 @@ Land the compatibility change Research named; keep it in the lap's commit. Flag 
 
 ### Verify
 
-Run the repo's full quality and test commands **uncached** on this lap's commit state. Add focused checks for boundaries Research flagged. Record commands, results, and limits on the **ledger**. Prove each lap at its own revision (isolated checkout when validating an earlier commit).
+Run the repo's full quality and test commands **uncached** on this lap's commit state — same full invocation as **Baseline checks** (fix the lap or **block**; narrowing test paths, runner file lists, or check wrappers to skip failures is out of scope). Add focused checks for boundaries Research flagged. Record commands, results, and limits on the **ledger**. Prove each lap at its own revision (isolated checkout when validating an earlier commit).
 
-On **red**, stop the lap: reproduce, compare to **baseline**, separate environment and baseline from regression, apply a narrow fix, rerun. Investigate missing tooling and attempt to restore it. Treat a substitute for a required check as valid only if it covers the same requirement and policy permits it; obtain user authorization if the policy requires it. Otherwise record the check unavailable and block the gated action. Untested live-service, browser or device behavior is not automatically a blocker if it is not a required check; report it as a limitation. Distinguish failed, unavailable and untested checks, and never call an unrun check green.
+On **red**, stop the lap: reproduce, compare to **baseline**, separate environment and baseline from regression, apply a narrow fix, rerun the full commands. Investigate missing tooling and attempt to restore it. Changing how the documented command is invoked is not a substitute. A substitute counts only when it covers the same requirement, policy permits it, and the user authorizes when required; otherwise record the check **unavailable** and **block** the gated action. Untested live-service, browser or device behavior is not automatically a blocker if it is not a required check; report it as a limitation. Distinguish failed, unavailable and untested checks, and never call an unrun or **partial** run **green**.
 
-**Done:** this lap's state is green on required checks, or the update is **blocked** with a diagnosed failure on the **ledger**.
+**Done:** this lap's state is **green** on full required commands, or the update is **blocked** with a diagnosed failure on the **ledger** — never **green** from **partial**.
 
 ### Commit
 
@@ -57,10 +67,10 @@ Reach [writing-commit-messages](../writing-commit-messages/SKILL.md) before each
 
 ## Automation
 
-Script lap mechanics — bump or cherry-pick, lockfile regen, check suite, commit. One researched update per invocation; halt on first **red** with the tree left in that failing state. Research, **verdict**, and fix design stay with the agent.
+Script lap mechanics — bump or cherry-pick, lockfile regen, the repo's full documented check commands, commit. One researched update per invocation; halt on first **red** with the tree left in that failing state. Research, **verdict**, and fix design stay with the agent; agent **Verify** still follows **Baseline checks** (no narrowed scripts unless the human configures automation that way explicitly).
 
 ## Close out
 
-Run combined validation across the full change range. Review final diff and `git status`; preserve pre-existing untracked files. Verify the ordered commits are cherry-pickable, and provide the branch or a verified Git bundle for transfer. Keep the ledger in working notes or the response; do not create a Markdown report unless requested or required. Report applied updates (commits, checks) and every remaining proposal with reason. Note untested consumer, browser, device, live-service, and release behavior. Inspect workflow triggers; a branch push need not start CI. Before claiming remote CI ran or passed, read the actual run and check conclusions for the exact revision. Push, publish, and cross-repo changes only when requested.
+Run combined validation across the full change range using **Baseline checks** (full commands; report **partial** if anything was omitted). Review final diff and `git status`; preserve pre-existing untracked files. Verify the ordered commits are cherry-pickable, and provide the branch or a verified Git bundle for transfer. Keep the ledger in working notes or the response; do not create a Markdown report unless requested or required. Report applied updates (commits, checks) and every remaining proposal with reason. Note untested consumer, browser, device, live-service, and release behavior. Inspect workflow triggers; a branch push need not start CI. Before claiming remote CI ran or passed, read the actual run and check conclusions for the exact revision. Push, publish, and cross-repo changes only when requested.
 
 **Done:** report delivered; **ledger** reconciled with the dashboard.
