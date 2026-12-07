@@ -15,6 +15,8 @@ Not usually installed alone. Parent skills set `mode`:
 
 ## When to install
 
+In [lucavb/skills](https://github.com/lucavb/skills), **local review** means this skill (direct run) or review-tribunal with `local-diff`. Edits belong in this repo’s `skills/review-core/`, not downstream installs.
+
 Install directly for a blind local review, or as a **dependency** of review-tribunal or ticket-to-pr-pipeline:
 
 ```bash

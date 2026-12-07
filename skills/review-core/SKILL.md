@@ -1,10 +1,11 @@
 ---
 name: review-core
 description: >-
-  Shared adversarial review engine: blind parallel critics (including alternatives),
+  Shared adversarial review engine: blind parallel critics (documented-standards axis
+  with repo standards and smell baseline, alternatives, operational reviewer),
   tribunal adjudication, and adversarial re-validation. Used by review-tribunal and
-  ticket-to-pr-pipeline. Use directly when blind-reviewing a local branch, commit
-  range, or working tree.
+  ticket-to-pr-pipeline. Use directly for local review of a branch, commit range, or
+  working tree.
 ---
 
 # Review core

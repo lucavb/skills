@@ -4,6 +4,8 @@
 
 Cross-agent skills for Cursor, Claude Code, and other coding agents. Install with [skills.sh](https://skills.sh) (`npx skills add`).
 
+**This repository is the source of truth** for those skills: canonical files live under [`skills/`](skills/). Change skill behavior here and publish via git; global or per-project installs are copies. Agents working in this repo: read [AGENTS.md](AGENTS.md).
+
 ## Quick install
 
 ```bash
