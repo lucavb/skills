@@ -6,7 +6,11 @@ Repeat per PR; fill that PR's own [source manifest](../review-core/SKILL.md).
 
 ## Pin
 
-Read `headRefOid` with `gh pr view {n} --repo {owner}/{repo} --json headRefOid --jq .headRefOid`, then collect `gh pr diff {n} --repo {owner}/{repo}`. Re-read `headRefOid` with the same command afterwards; a mismatch restarts this PR's intake. If either live-head read fails, stop and ask to restore verification; a stale ref or cached SHA is not a fallback. The **pin** is that API SHA; every source, critic, validator, and posted comment uses it. A **re-pin** (new head found at any later point) restarts only that PR, from intake through its own critics and validators.
+Read `headRefOid` with `gh pr view {n} --repo {owner}/{repo} --json headRefOid --jq .headRefOid`, then collect `gh pr diff {n} --repo {owner}/{repo}`. Re-read `headRefOid` with the same command afterwards; a mismatch restarts this PR's intake.
+
+If `gh` is unusable (for example, a sandbox denies its config), a GitHub MCP `pull_request_read` is an acceptable live source. Run the same sequence: `get` for `head.sha`, then `get_diff`, then `get` again. Use one source for both head reads, and record each MCP call in `Commands` in place of the `gh` command. Use `list_commits` for the commit fields in that case.
+
+If a live-head read fails on both routes, stop and ask to restore verification. A stale ref or cached SHA is not a fallback. The **pin** is that API SHA; every source, critic, validator, and posted comment uses it. A **re-pin** (new head found at any later point) restarts only that PR, from intake through its own critics and validators.
 
 ## Locate
 
@@ -34,7 +38,7 @@ Take the first source that applies after the exact pin has been verified:
 
 - **Verified local pin, blocked fetch:** if `cat-file` and `rev-parse` verify the API pin as a commit object, use that SHA directly; no fetch is required. If a fetch was attempted and is blocked or unreachable, that does not invalidate the verified local pin.
 - **Stale local ref:** if `origin/branch` resolves to a different SHA, reject that ref. If the exact API pin commit object is independently available locally, verify and use its immutable SHA without fetching. Fetch only when that commit object is absent, then proceed only if `FETCH_HEAD` equals the pin. A mismatch restarts intake; it never licenses use of the stale ref.
-- **Unavailable live head:** if `gh pr view ... headRefOid` cannot be read before or after the diff, stop and ask for working GitHub access or a retry. Do not infer the head from a local ref, continue from an earlier pin, or collect a substitute diff. Separately, if the live API pin is verified but neither the local object nor available fetch/path routes can provide it, stop and escalate the missing source object with the fetch status distinguished from local availability.
+- **Unavailable live head:** if neither `gh pr view ... headRefOid` nor the MCP `pull_request_read` fallback can read the head before or after the diff, stop and ask for working GitHub access or a retry. Do not infer the head from a local ref, continue from an earlier pin, or collect a substitute diff. Separately, if the live API pin is verified but neither the local object nor available fetch/path routes can provide it, stop and escalate the missing source object with the fetch status distinguished from local availability.
 
 ## Stash
 
@@ -62,9 +66,9 @@ A checkout holds one pin at a time. Submodules, an in-progress operation, or a s
 | `Review item` | `{owner}/{repo}#{n}` |
 | `Repo` | the path critics read: checkout or worktree |
 | `Head` | the pin |
-| `Diff source` / `Commands` | `gh pr diff {n} --repo {owner}/{repo}` at the pin, and the other commands used |
+| `Diff source` / `Commands` | `gh pr diff {n} --repo {owner}/{repo}` at the pin, or the MCP `pull_request_read` calls used in its place, and the other commands used |
 | `Working-tree components` | `NONE` |
-| `Commits in range`, `Commit SHAs`, `Commit commands` | from `gh pr view --json commits`, with that command |
+| `Commits in range`, `Commit SHAs`, `Commit commands` | from `gh pr view --json commits` (or MCP `list_commits`), with that command |
 | `Source mode` | `REUSED_CHECKOUT`, `DETACHED_WORKTREE`, or `STASHED_CHECKOUT` |
 | `Source restore` | worktree path; or stash SHA, stash message, original branch and SHA; `N/A` for a reused checkout |
 
