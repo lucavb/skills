@@ -8,7 +8,7 @@ For **pre-build** alternatives comparison (before code is written), see [ticket-
 
 ## When to run
 
-- **Blind review:** dedicated Alternatives lens (required for `mode: review`; default for `mode: implement` unless diff is trivial).
+- **Blind review:** dedicated Alternatives critic when the roster in [SKILL.md Step 1](SKILL.md#step-1--blind-critics) requires it.
 - **Tribunal:** when any finding proposes a different approach to the one in the diff.
 
 ## Review-time bar

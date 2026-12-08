@@ -1,6 +1,6 @@
 # Operational Reviewer
 
-This is the role-specific prompt contract for a **separate, blind subagent**. Spawn it in parallel with the other blind critics for substantive changes in either mode. It is portable prompt guidance, not a registered runtime agent. Skip only a truly trivial change and record why on the scorecard.
+Role-specific prompt contract for a **separate, blind subagent**, spawned in parallel with the other critics when the roster in [SKILL.md Step 1](SKILL.md#step-1--blind-critics) requires it. Portable prompt guidance, not a registered runtime agent.
 
 ## Build the prompt
 

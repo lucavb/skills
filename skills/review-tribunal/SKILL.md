@@ -1,9 +1,8 @@
 ---
 name: review-tribunal
 description: >-
-  Full tribunal for PRs, related PR sets, or local Git diffs: intake, parallel
-  review-core critics, adversarial validation, delivery — with continuity through
-  release. Light tribunal only when the simple-PR check passes. Requires review-core.
+  Review tribunal for pull requests, related PR sets, or local Git diffs: intake,
+  review-core critics and adversarial validation, delivery. Requires review-core.
   Use when reviewing a PR or related PRs, branch vs base, commit range, working tree,
   or spawning a review tribunal.
 ---
@@ -14,7 +13,7 @@ A **tribunal** follows: intake → **review-core** (blind → tribunal → adver
 
 **Requires [review-core](../review-core/SKILL.md)** installed as a sibling skill.
 
-**Continuity** — [CONTINUITY.md](CONTINUITY.md). Invocation implies a finished tribunal. **Simple PR** path — [TRIVIAL.md](../review-core/TRIVIAL.md) after Step 1.
+Steps 1–7 run under **continuity** — [CONTINUITY.md](CONTINUITY.md): invocation means a finished tribunal, delivered and released.
 
 When implementing from a ticket, use [ticket-to-pr-pipeline](../ticket-to-pr-pipeline/SKILL.md) Phases 3–4 with `mode: implement`.
 
@@ -33,9 +32,9 @@ For `github-pr`, fetch metadata, files, commits, existing reviews, and head SHA 
 
 For `local-diff`, follow [LOCAL-DIFF.md](LOCAL-DIFF.md). Its source manifest is the single source of truth for the reviewed range and working-tree scope.
 
-Run the [simple PR check](../review-core/TRIVIAL.md) on the pinned diff; record line/file stats and rationale for the scorecard (`light` | `full` tribunal path).
+Run the [simple change check](../review-core/TRIVIAL.md) on each pinned diff to set the tribunal path (`light` | `full`).
 
-**Completion criterion:** exactly one target is selected; each PR (or the local diff) has a non-empty diff and its own source manifest recording the exact diff source, head SHA, changed files, and included working-tree state (`NONE` for a PR); each GitHub source is verified at its pin; simple PR check recorded.
+**Completion criterion:** exactly one target is selected; each PR (or the local diff) has a non-empty diff and its own source manifest recording the exact diff source, head SHA, changed files, and included working-tree state (`NONE` for a PR); each GitHub source is verified at its pin; the tribunal path is recorded per TRIVIAL.md.
 
 ### 2. Gather intel
 
@@ -53,9 +52,7 @@ A review set gathers this once for all items ([PR-SET.md](PR-SET.md#shared-conte
 
 ### 3–5. Review core (`mode: review`)
 
-Start only when Step 2 is done, manifest is verified at the pin, and the tribunal path (`light` | `full`) is set per [TRIVIAL.md](../review-core/TRIVIAL.md).
-
-Run [review-core](../review-core/SKILL.md) Steps 1–3 with **`mode: review`**.
+Run [review-core](../review-core/SKILL.md) Steps 1–3 with **`mode: review`** and the tribunal path from Step 1; review-core's Step 1 roster sets the critics.
 
 Inputs to pass (per item for a review set — [review-core/REVIEW-SET.md](../review-core/REVIEW-SET.md)):
 - Ticket + AC + linked tickets
@@ -63,13 +60,9 @@ Inputs to pass (per item for a review set — [review-core/REVIEW-SET.md](../rev
 - Intel brief from Step 2
 - Sibling repo paths (local Read preferred)
 
-**Full tribunal:** **Alternatives** critic required; **Documented standards** and **Operational Reviewer** for substantive changes; **Hygiene** when manifest lists commits — [BLIND-REVIEW.md](../review-core/BLIND-REVIEW.md), [ALTERNATIVES.md](../review-core/ALTERNATIVES.md).
+Publish scorecards to the user after tribunal and adversarial validation.
 
-**Light tribunal:** reduced roster per [TRIVIAL.md](../review-core/TRIVIAL.md#light-tribunal); still ≥2 parallel blind subagents.
-
-Publish scorecards to the user after tribunal and adversarial validation. Delivery begins only after the revised scorecard.
-
-**Completion criterion:** revised scorecard with adversarial verdicts on all Holds; roster matches `light` | `full`.
+**Completion criterion:** revised scorecard with adversarial verdicts on all Holds; critics match the path's roster.
 
 ### 6. Deliver findings
 
@@ -89,9 +82,9 @@ For `github-pr`, release every source this review created per [PR-SOURCE.md](PR-
 
 ```
 - [ ] Target selected; live API + local pin/source per PR-SOURCE (github-pr)
-- [ ] Simple PR check recorded (stats + rationale; light | full)
+- [ ] Tribunal path recorded (stats + rationale; light | full)
 - [ ] Ticket/AC + sibling paths + intel brief + Standards sources
-- [ ] review-core: parallel blind critics; roster matches light | full
+- [ ] review-core: parallel blind critics per the path's roster
 - [ ] review-core: first tribunal scorecard
 - [ ] review-core: adversarial validation + revised scorecard
 - [ ] Target-specific delivery complete

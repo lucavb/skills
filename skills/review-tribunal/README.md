@@ -6,7 +6,7 @@ Ad-hoc reviews skip blind critics, tribunal, and adversarial validation. Finding
 
 ## What it does
 
-Enforces a repeatable review pipeline for an open PR, a set of related PRs, or a local Git diff: **targeted intake + intel → review-core (blind critics → tribunal → adversarial validation) → delivery**, under **[continuity](CONTINUITY.md)** through release. Default **full tribunal**; **light** only when the [simple PR check](../review-core/TRIVIAL.md) passes. Local reviews end in an evidence-linked scorecard; PR reviews continue through interactive GitHub posting, one pending review per PR.
+Enforces a repeatable review pipeline for an open PR, a set of related PRs, or a local Git diff: **targeted intake + intel → review-core (blind critics → tribunal → adversarial validation) → delivery**, under **[continuity](CONTINUITY.md)** through release. Default **full tribunal**; **light** only when the [simple change check](../review-core/TRIVIAL.md) passes. Local reviews end in an evidence-linked scorecard; PR reviews continue through interactive GitHub posting, one pending review per PR.
 
 PR reviews pin each head SHA and read from a clean matching checkout, else an isolated detached worktree, else (with approval) a stash that is restored afterwards. Follow [PR-SOURCE.md](PR-SOURCE.md) for exact pin verification and source safeguards. Your existing checkout is not changed otherwise.
 

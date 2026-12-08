@@ -1,11 +1,9 @@
 ---
 name: review-core
 description: >-
-  Shared adversarial review engine: blind parallel critics (documented-standards axis
-  with repo standards and smell baseline, alternatives, operational reviewer),
-  tribunal adjudication, and adversarial re-validation. Used by review-tribunal and
-  ticket-to-pr-pipeline. Use directly for local review of a branch, commit range, or
-  working tree.
+  Review engine — blind parallel critics, tribunal, adversarial re-validation. Used
+  by review-tribunal and ticket-to-pr-pipeline. Use directly for local review of a
+  branch, commit range, or working tree.
 ---
 
 # Review core
@@ -63,13 +61,19 @@ Spawn parallel **blind** judges — ticket + diff + intel facts only; no impleme
 
 Details: [BLIND-REVIEW.md](BLIND-REVIEW.md).
 
-- Pick distinct lenses from the roster; floor ≥2 independent critics.
-- **Alternatives critic is required** for `mode: review`; default for `mode: implement` unless diff is trivial (note skip on scorecard).
-- For substantive changes in either mode, spawn separate **Operational Reviewer** and **Documented standards** subagents concurrently with the other critics — [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md), [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md). Skip either only for a truly trivial change and record the reason on the scorecard.
-- Manifest lists commits → spawn hygiene critic per [COMMIT-HYGIENE.md](COMMIT-HYGIENE.md).
-- Paste [EXPLORATION.md](EXPLORATION.md) rules into every subagent prompt.
+The tribunal **path** (`light` | `full`) comes from the simple change check in [TRIVIAL.md](TRIVIAL.md); a parent that has not set it runs the check on the manifest first. **Full** is the default. This is the single source of truth for the critic roster:
 
-**Completion criterion:** ≥2 independent reviews with distinct lenses returned; for a substantive change, Operational Reviewer and documented-standards critics have returned, or a truly trivial skip has a scorecard reason for each skipped default critic; wrong-diff reviews are discarded; skipped roster lenses are noted with reason. A review set meets this per item ([REVIEW-SET.md](REVIEW-SET.md)).
+| Critic | Full path | Light path |
+|--------|-----------|------------|
+| ≥2 distinct lenses, parallel subagents | Required | Required |
+| **Alternatives** — [ALTERNATIVES.md](ALTERNATIVES.md) | Required | Skip |
+| **Operational Reviewer** — [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md) | Required | Skip |
+| **Documented standards** — [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md) | Required | Skip |
+| **Hygiene** — [COMMIT-HYGIENE.md](COMMIT-HYGIENE.md) | When manifest lists commits | Skip |
+
+Every skip gets a one-line reason on the scorecard. Paste [EXPLORATION.md](EXPLORATION.md) rules into every subagent prompt.
+
+**Completion criterion:** every critic the path requires has returned; every skip has a scorecard reason; wrong-diff reviews are discarded. A review set meets this per item ([REVIEW-SET.md](REVIEW-SET.md)).
 
 ## Step 2 — First tribunal
 
@@ -106,7 +110,8 @@ Re-adjudicate after validators return. Overturn freely when evidence wins.
 
 ```
 - [ ] Standards discovery (`Standards sources` on manifest)
-- [ ] Blind critics (≥2 distinct lenses; Operational Reviewer and documented-standards returned or trivial-skip reasons; alternatives per mode; hygiene run or skip noted)
+- [ ] Tribunal path (`light` | `full`) recorded
+- [ ] Blind critics per the path's roster; every skip has a reason
 - [ ] First tribunal scorecard
 - [ ] Adversarial validation + revised scorecard
 - [ ] Parent handoff (target-specific review delivery or implement fixes)

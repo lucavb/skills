@@ -4,15 +4,9 @@ Reviewers are **blind**: ticket + diff + intel facts only — no implementer rat
 
 ## Orchestrator
 
-Run blind critics as **parallel subagents** (Task / subagent spawning). The orchestrator adjudicates tribunal and adversarial validation — it does not fold Code quality, security, alternatives, and documented standards into one in-agent pass when **full** tribunal or substantive work applies.
+Run every critic as its own **parallel subagent** (Task / subagent spawning); each lens gets a dedicated prompt. The orchestrator spawns, aggregates, and adjudicates tribunal and adversarial validation.
 
-**Simple PR** vs full roster: [TRIVIAL.md](TRIVIAL.md). Presume not simple when unsure.
-
-The table below is a **roster**, not a mandatory checklist. It shows what is *possible* and usually *worth covering*. Pick the lenses that fit the change; skip what is clearly irrelevant; **spawn more** when a thread needs depth. Divert from the roster when you have a **good reason** (state it briefly in the scorecard).
-
-**Alternatives is a default lens, not optional fluff.** Include a dedicated alternatives critic unless [TRIVIAL.md](TRIVIAL.md) light tribunal allows the skip (record on scorecard). For `mode: review` on **full** tribunal, alternatives is **required**.
-
-**Operational Reviewer** and **Documented standards** are separate default critics for substantive work. Spawn each in parallel with other critics. Skip only on **light** tribunal per [TRIVIAL.md](TRIVIAL.md) or when clearly irrelevant — record the reason on the scorecard. Prompts: [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md), [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md); do not fold these roles into Code quality.
+Which critics the path requires: the roster table in [SKILL.md Step 1](SKILL.md#step-1--blind-critics). Beyond those, the table below shows what is *possible* and usually *worth covering*: pick the lenses that fit the change, **spawn more** when a thread needs depth, and state the reason on the scorecard when you diverge.
 
 ## Roster
 
@@ -29,11 +23,11 @@ The table below is a **roster**, not a mandatory checklist. It shows what is *po
 | **AC / behavior** | Ticket AC vs code; FE-only clauses; wrong-entrypoint risk |
 | **Hygiene** | Atomicity, scope, message alignment, history noise, repo log style |
 
-Manifest lists commits → spawn dedicated hygiene critic; see [COMMIT-HYGIENE.md](COMMIT-HYGIENE.md). No commits in manifest → skip; note on scorecard. Working-tree: staged scope only per COMMIT-HYGIENE.md.
+Hygiene on a working tree covers staged scope only, per [COMMIT-HYGIENE.md](COMMIT-HYGIENE.md).
 
 Specialized subagents (`security-review`, `bugbot`, explore-heavy consistency) are fine when they sharpen a lens — still **blind**, still severity-tagged.
 
-**Minimum:** ≥2 independent critics with **distinct** lenses. On a non-trivial change, prefer enough lenses that security, bugs/regressions, tests, consistency, and **alternatives** are not all missing without reason.
+On a **full** path, cover enough lenses that security, bugs/regressions, tests, and consistency each have a critic or a scorecard reason.
 
 ## Intel (before and during)
 

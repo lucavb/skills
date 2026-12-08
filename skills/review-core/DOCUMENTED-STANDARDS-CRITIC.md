@@ -1,6 +1,6 @@
 # Documented standards critic
 
-Prompt contract for a **separate, blind subagent** on the **documented-standards** axis. Spawn it in parallel with other critics for substantive changes in either mode. Portable prompt guidance — not a registered runtime agent. Skip only a truly trivial change and record why on the scorecard.
+Prompt contract for a **separate, blind subagent** on the **documented-standards** axis, spawned in parallel with the other critics when the roster in [SKILL.md Step 1](SKILL.md#step-1--blind-critics) requires it. Portable prompt guidance, not a registered runtime agent.
 
 ## Build the prompt
 
