@@ -29,6 +29,37 @@ Clear a repository's Renovate queue, not just inventory it. Deliver the eligible
 
 **Done:** every dashboard entry is applied, actionable, excluded, superseded, or blocked — each with reason and source on the **ledger**.
 
+## Progress and completion gate
+
+Maintain a **ledger** for every dashboard proposal and open dependency PR.
+For each entry record: status, evidence, next action, and any dependency
+on another entry or user decision.
+
+Allowed statuses:
+
+- `todo`: research or implementation has not started.
+- `in-progress`: work remains that the agent can perform.
+- `applied`: committed and verified on its own revision.
+- `superseded` or `excluded`: no action needed, with evidence or user instruction.
+- `blocked`: a specific external dependency, required authorization, or
+  diagnosed failure prevents further progress.
+
+Before ending the task, inspect every ledger entry:
+
+1. Continue any `todo` or `in-progress` entry that can be worked on safely.
+2. Do not classify missing research, unrun tests, a major-version label, or
+   "manual review required" alone as a blocker for local work.
+3. A `blocked` entry must name the evidence, what was attempted, why no
+   further independent work is possible, and who or what can unblock it.
+4. A pending user answer blocks only the entries affected by that answer.
+   Continue all other eligible work.
+5. Incorporate dispatched research results before final reconciliation.
+   If results can arrive only after the current turn ends, give a brief
+   interim status, then continue when they arrive; do not declare the
+   overall task complete.
+6. Report an incomplete task only when all remaining work is genuinely
+   blocked, or the user stops or changes the task. List every blocker.
+
 ## Lap
 
 One **lap** per update or Renovate group, in queue order: research → apply → fix → verify → commit. **Pipeline** the queue: research the next lap during the current verify; apply the next after the current commit. One independently reviewable commit per lap.
@@ -73,4 +104,6 @@ Script lap mechanics — bump or cherry-pick, lockfile regen, the repo's full do
 
 Run combined validation across the full change range using **Baseline checks** (full commands; report **partial** if anything was omitted). Review final diff and `git status`; preserve pre-existing untracked files. Verify the ordered commits are cherry-pickable, and provide the branch or a verified Git bundle for transfer. Keep the ledger in working notes or the response; do not create a Markdown report unless requested or required. Report applied updates (commits, checks) and every remaining proposal with reason. Note untested consumer, browser, device, live-service, and release behavior. Inspect workflow triggers; a branch push need not start CI. Before claiming remote CI ran or passed, read the actual run and check conclusions for the exact revision. Push, publish, and cross-repo changes only when requested.
 
-**Done:** report delivered; **ledger** reconciled with the dashboard.
+**Done:** every **ledger** entry is applied and verified, superseded,
+explicitly excluded, or genuinely blocked with evidence. No independently
+actionable entry remains. Final validation and delivery are complete.
