@@ -1,6 +1,6 @@
 ---
 name: atlassian-jira-adf-formatting
-description: Round-trip Jira story descriptions via Atlassian MCP ADF — fetch full doc, edit in files, validate, file-backed editJiraIssue. Use when creating or editing Jira stories with table bullets, fixing ticket typos, or when markdown editJiraIssue flattens Requirements/AC cells.
+description: Jira ADF round-trip — full-document story description edits via Atlassian MCP. Use when creating or editing Jira stories with table bullets, fixing ticket typos, or when markdown editJiraIssue flattens Requirements/AC cells.
 ---
 
 # Jira ADF round-trip via Atlassian MCP

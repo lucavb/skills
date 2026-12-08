@@ -35,7 +35,7 @@ Ask permission to shallow clone before running any clone command.
 Only after approval:
 
 ```bash
-gh repo clone owner/repo "$TMPDIR/cursor-${repo}-$(date +%s)" -- --depth=1
+gh repo clone owner/repo "$TMPDIR/gh-${repo}-$(date +%s)" -- --depth=1
 ```
 
 Use `$TMPDIR` (or `/tmp` on Linux). Explore with Read/Grep/Glob on absolute paths under the clone directory.

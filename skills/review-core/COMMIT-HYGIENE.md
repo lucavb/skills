@@ -68,10 +68,9 @@ Use the [BLIND-REVIEW.md](BLIND-REVIEW.md) prompt skeleton with:
 - `{ROLE}`: **Hygiene**
 - `{FOCUS}`: atomicity, scope, message alignment, history noise, repo log style — per this file
 
-Add to the prompt:
+Paste the **Holds**, **Reject**, and **Defer** sections of this file into the prompt (the subagent has no other access), then add:
 
 ```
-Hygiene rules: see COMMIT-HYGIENE.md (full reference).
 
 Required output:
 1. Per-commit table: SHA | subject | verdict (clean / issue) | severity | one-line reason

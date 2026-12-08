@@ -140,7 +140,7 @@ Inspect `fields.description.content[0].content` — each Requirements/AC row's s
 
 ## Authoring tips
 
-1. **Save ADF to a file** (e.g. `.cursor/issue-KEY-description.json`) and compact with `JSON.stringify` before MCP calls — easier to diff and retry.
+1. **Save ADF to a file** (e.g. `agent-tools/issue-KEY-description.json`) and compact with `JSON.stringify` before MCP calls — easier to diff and retry.
 2. **Clone from a good ticket**: fetch ADF from a reference story, replace text nodes, keep structure.
 3. **Do not nest bulletList inside listItem** unless you need sub-bullets — some MCP clients reject deep nesting.
 4. **Markdown is fine** for comments and simple descriptions without table-in-table lists.

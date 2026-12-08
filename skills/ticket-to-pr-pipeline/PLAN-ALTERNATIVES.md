@@ -45,6 +45,4 @@ Do not bury a mid-build pivot in the final PR description.
 
 ## Anti-patterns
 
-- Listing one real option and a strawman ("refactor entire module") to justify the obvious pick.
-- Choosing structural unification without checking sibling preconditions (e.g. different loading flags, entry context).
-- Ignoring a sibling implementation that already solved the same bug class.
+The [review-time anti-patterns](../review-core/ALTERNATIVES.md#anti-patterns) apply pre-build too.

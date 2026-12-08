@@ -67,7 +67,7 @@ Run [review-core](../review-core/SKILL.md) Steps 1–3 with **`mode: implement`*
 
 1. Branch from `main` (not an unrelated feature branch) unless the user specifies otherwise.
 2. Stage **only** files for this ticket — exclude unrelated local changes (`package.json`, debug logs, etc.).
-3. Commit using [writing-commit-messages](../writing-commit-messages/SKILL.md) style for this repo. Unresolved hygiene Holds from Phase 3–4 block ship.
+3. Run the [writing-commit-messages](../writing-commit-messages/SKILL.md) pass, then commit. Unresolved hygiene Holds from Phase 3–4 block ship.
 4. Push and open PR with `gh pr create` (summary, test plan). Return the PR URL.
 
 **Completion criterion:** PR URL delivered; branch contains only intentional ticket changes.
@@ -89,6 +89,5 @@ Update after each phase. Pipeline-complete when Phase 5 is checked **or** the us
 - [discover-before-planning](../discover-before-planning/SKILL.md) — close answerable questions during Phase 1 planning
 - [review-core](../review-core/SKILL.md) — required; blind review, tribunal, adversarial validation
 - [writing-commit-messages](../writing-commit-messages/SKILL.md) — commit messages on ship
-- [conversation-handoff](../conversation-handoff/SKILL.md) — if delegating a single phase to another agent
 - [refining-jira-tickets](../refining-jira-tickets/SKILL.md) — if the ticket itself is not ready (before Phase 1)
 - [review-tribunal](../review-tribunal/SKILL.md) — reviewing a PR or local diff without implementing it (`mode: review`)

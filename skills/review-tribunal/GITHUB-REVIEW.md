@@ -134,5 +134,4 @@ After the last finding, offer the summary body, then submit.
 
 - Posting with form-encoded `comments[0][…]` instead of a JSON array.
 - Commenting a line outside the diff.
-- Starting a second pending review while one is open.
 - Treating `gh pr review` as sufficient for multi-inline reviews (it is not).

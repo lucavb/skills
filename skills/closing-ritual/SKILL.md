@@ -40,6 +40,6 @@ run, an assumption made without asking — or is cut.
 ```
 
 Report only; the user decides what gets fixed. Large or risky diffs go to
-review-core / review-tribunal instead.
+[review-core](../review-core/SKILL.md) / [review-tribunal](../review-tribunal/SKILL.md) instead.
 
 **Done when:** every listed item carries evidence; empty sections say "Nothing".

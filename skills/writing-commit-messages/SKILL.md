@@ -1,9 +1,8 @@
 ---
 name: writing-commit-messages
 description: >-
-  Required before every git commit. Run this pass when staging, committing, push,
-  or any workflow says commit — plan todos, AGENTS.md deploy flow, user "commit
-  and push", handoffs from other skills, or drafting feat(scope) from memory.
+  Required before every git commit. Use whenever a commit is about to happen —
+  user request, plan or repo workflow, or another skill's handoff.
 ---
 
 ## Hard rule
@@ -11,13 +10,6 @@ description: >-
 Complete steps 1–4 before `git commit`. Every commit path — plan todos, deploy
 flows, user "commit and push", and handoffs from other skills — runs this pass
 first; git prep elsewhere does not satisfy it.
-
-## When to use
-
-- User or plan says commit, push, or "implement and deploy"
-- Repo workflow (e.g. AGENTS.md) requires commit before push
-- Another skill ends with "commit these changes"
-- You are about to run `git commit` for any reason
 
 ## Does not replace
 

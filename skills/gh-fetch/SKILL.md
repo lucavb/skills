@@ -24,7 +24,7 @@ Before **checkout**, decide: will this task need more than one file read or a re
 - **No** → **fetch** branch (Step 3).
 - **Yes** → **checkout** branch (Step 4).
 - Task expands mid-run → re-**foresee** before the second access; switch branches if needed.
-- **review-tribunal `github-pr` flow** → follow [pinned-source rules](../review-tribunal/PR-SOURCE.md) before reading PR code. Other pinned PR-source tasks may use these rules when the sibling skill is installed; independent `gh-fetch` requests do not depend on review-tribunal.
+- Inside a review-tribunal `github-pr` review → [PR-SOURCE.md](../review-tribunal/PR-SOURCE.md) owns pin and source; follow it before reading PR code.
 
 **Completion criterion:** branch chosen and recorded (fetch vs checkout).
 
@@ -42,6 +42,6 @@ Follow [CHECKOUT.md](CHECKOUT.md) — ask for local path, verify remote, clone o
 
 ## Reach
 
-Reach GitHub through **`gh`** (**fetch** branch) or a verified **checkout** path. If `gh` is missing or unauthenticated, WebFetch is the fallback.
+Reach GitHub through **`gh`** (**fetch** branch) or a verified **checkout** path.
 
-**Done when:** every access went through **fetch** or **checkout** per the **foresee** gate; WebFetch used only on genuine `gh` failure.
+**Done when:** every access went through **fetch** or **checkout** per the **foresee** gate; WebFetch only when `gh` is missing or unauthenticated.

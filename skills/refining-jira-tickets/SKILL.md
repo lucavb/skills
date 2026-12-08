@@ -56,9 +56,7 @@ On approval:
 - Post via `addCommentToJiraIssue` with `contentFormat: "markdown"`.
 - Fix obvious typos on the ticket directly (spelling, grammar, copy mismatches with Figma). Do not comment on typos you fixed.
 
-For ticket description edits on story tables, follow the **atlassian-jira-adf-formatting** skill: ADF round-trip (`getJiraIssue` → edit → `editJiraIssue` with `contentFormat: "adf"`). Validate with `node ~/.cursor/skills/atlassian-jira-adf-formatting/scripts/validate-adf.js`. Re-fetch to confirm structure.
-
-Large ADF payloads: write the full `editJiraIssue` arguments to a JSON file, pass the entire parsed object to MCP. If inline args fail, use a subagent to call MCP with the file. Never send a partial ADF - that truncates the description.
+Every description edit follows the **atlassian-jira-adf-formatting** skill end to end: full ADF round-trip, validation, file-backed payload, re-fetch.
 
 **Done when:** Comment is posted (or user skipped) and any ticket typo fixes are verified via `getJiraIssue`.
 
@@ -71,7 +69,3 @@ Then ask whether to continue to the next ticket.
 | Ticket typo / copy fix | Spelling, grammar, Figma copy drift | atlassian-jira-adf-formatting |
 | Figma check | Design is source of truth for epic UX | User-Figma MCP or user checks manually |
 | Epic-wide pass | User names multiple keys | Run the loop per ticket; note cross-ticket conflicts in each brief |
-
-## Cloud ID
-
-Resolve once per session via `getAccessibleAtlassianResources`, or reuse a known `cloudId` from a ticket already fetched in the conversation.

@@ -1,6 +1,6 @@
 ---
 name: scrum-next
-description: Scrum board next-work triage. Use when asked what to work on next, what is next on the board, or to choose an actionable Jira task, updates on the user's open PRs, or a PR review.
+description: Scrum board next-work triage. Use when asked what to work on next, what is next on the board, or to choose an actionable Jira task, the user's open PRs needing a response, or which PR to review next.
 ---
 
 # Scrum next-work triage
