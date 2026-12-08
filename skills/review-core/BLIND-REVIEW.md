@@ -2,13 +2,17 @@
 
 Reviewers are **blind**: ticket + diff + intel facts only — no implementer rationale.
 
+## Orchestrator
+
+Run blind critics as **parallel subagents** (Task / subagent spawning). The orchestrator adjudicates tribunal and adversarial validation — it does not fold Code quality, security, alternatives, and documented standards into one in-agent pass when **full** tribunal or substantive work applies.
+
+**Simple PR** vs full roster: [TRIVIAL.md](TRIVIAL.md). Presume not simple when unsure.
+
 The table below is a **roster**, not a mandatory checklist. It shows what is *possible* and usually *worth covering*. Pick the lenses that fit the change; skip what is clearly irrelevant; **spawn more** when a thread needs depth. Divert from the roster when you have a **good reason** (state it briefly in the scorecard).
 
-**Alternatives is a default lens, not optional fluff.** Every review run must include a dedicated alternatives critic unless the diff is truly trivial (rename only, config bump, etc.; note skip on scorecard). For `mode: review`, the alternatives critic is **required** — the user wants to know if there is a cleaner, simpler, or more consistent implementation.
+**Alternatives is a default lens, not optional fluff.** Include a dedicated alternatives critic unless [TRIVIAL.md](TRIVIAL.md) light tribunal allows the skip (record on scorecard). For `mode: review` on **full** tribunal, alternatives is **required**.
 
-**Operational Reviewer is a separate default critic.** For substantive changes in either mode, spawn its own blind subagent in parallel with the other critics. Skip it only for a truly trivial change and record the reason on the scorecard. Use the dedicated [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md) prompt; do not fold this role into another critic.
-
-**Documented standards is a separate default critic** on the **documented-standards** axis. For substantive changes in either mode, spawn its own blind subagent in parallel with the other critics. Skip it only for a truly trivial change and record the reason on the scorecard. Use [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md); do not fold repo standards or the **smell baseline** into Code quality.
+**Operational Reviewer** and **Documented standards** are separate default critics for substantive work. Spawn each in parallel with other critics. Skip only on **light** tribunal per [TRIVIAL.md](TRIVIAL.md) or when clearly irrelevant — record the reason on the scorecard. Prompts: [OPERATIONAL-REVIEWER.md](OPERATIONAL-REVIEWER.md), [DOCUMENTED-STANDARDS-CRITIC.md](DOCUMENTED-STANDARDS-CRITIC.md); do not fold these roles into Code quality.
 
 ## Roster
 

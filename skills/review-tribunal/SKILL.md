@@ -1,19 +1,20 @@
 ---
 name: review-tribunal
 description: >-
-  Review tribunal for pull requests, sets of related PRs, or local Git diffs: intake,
-  review-core blind critics (including alternatives), tribunal, adversarial
-  validation, then local reporting or interactive GitHub posting. Requires
-  review-core. Use when reviewing a PR or several related PRs together, comparing a
-  base branch with the current branch, reviewing a commit range or working tree, or
-  spawning a review tribunal.
+  Full tribunal for PRs, related PR sets, or local Git diffs: intake, parallel
+  review-core critics, adversarial validation, delivery — with continuity through
+  release. Light tribunal only when the simple-PR check passes. Requires review-core.
+  Use when reviewing a PR or related PRs, branch vs base, commit range, working tree,
+  or spawning a review tribunal.
 ---
 
 # Review tribunal
 
-A **tribunal** always follows the same process: intake → **review-core** (blind → tribunal → adversarial) → delivery. The target selects the intake and delivery mechanics.
+A **tribunal** follows: intake → **review-core** (blind → tribunal → adversarial) → delivery. The target selects intake and delivery mechanics.
 
 **Requires [review-core](../review-core/SKILL.md)** installed as a sibling skill.
+
+**Continuity** — [CONTINUITY.md](CONTINUITY.md). Invocation implies a finished tribunal. **Simple PR** path — [TRIVIAL.md](../review-core/TRIVIAL.md) after Step 1.
 
 When implementing from a ticket, use [ticket-to-pr-pipeline](../ticket-to-pr-pipeline/SKILL.md) Phases 3–4 with `mode: implement`.
 
@@ -28,11 +29,13 @@ Select one target before calling target-specific tools:
 
 If both targets are explicit, ask which one to review.
 
-For `github-pr`, fetch metadata, files, commits, existing reviews, and head SHA with `gh` (GitHub MCP fallback per PR-SOURCE.md); follow [PR-SOURCE.md](PR-SOURCE.md) for live-head re-verification, exact local commit-object selection, and protected source setup so repository reads match the pinned diff. A review set runs this per PR.
+For `github-pr`, fetch metadata, files, commits, existing reviews, and head SHA via **`gh` or GitHub MCP** per [PR-SOURCE.md](PR-SOURCE.md#pin); complete live API intake then **Locate → Choose source** so repository reads match the pin. A review set runs this per PR.
 
 For `local-diff`, follow [LOCAL-DIFF.md](LOCAL-DIFF.md). Its source manifest is the single source of truth for the reviewed range and working-tree scope.
 
-**Completion criterion:** exactly one target is selected; each PR (or the local diff) has a non-empty diff and its own source manifest recording the exact diff source, head SHA, changed files, and included working-tree state (`NONE` for a PR); each GitHub source is verified at its pin.
+Run the [simple PR check](../review-core/TRIVIAL.md) on the pinned diff; record line/file stats and rationale for the scorecard (`light` | `full` tribunal path).
+
+**Completion criterion:** exactly one target is selected; each PR (or the local diff) has a non-empty diff and its own source manifest recording the exact diff source, head SHA, changed files, and included working-tree state (`NONE` for a PR); each GitHub source is verified at its pin; simple PR check recorded.
 
 ### 2. Gather intel
 
@@ -50,6 +53,8 @@ A review set gathers this once for all items ([PR-SET.md](PR-SET.md#shared-conte
 
 ### 3–5. Review core (`mode: review`)
 
+Start only when Step 2 is done, manifest is verified at the pin, and the tribunal path (`light` | `full`) is set per [TRIVIAL.md](../review-core/TRIVIAL.md).
+
 Run [review-core](../review-core/SKILL.md) Steps 1–3 with **`mode: review`**.
 
 Inputs to pass (per item for a review set — [review-core/REVIEW-SET.md](../review-core/REVIEW-SET.md)):
@@ -58,11 +63,13 @@ Inputs to pass (per item for a review set — [review-core/REVIEW-SET.md](../rev
 - Intel brief from Step 2
 - Sibling repo paths (local Read preferred)
 
-**Alternatives critic is required** — reviews must surface cleaner, simpler, or more consistent implementations, not just bugs. **Documented standards critic** for substantive changes — [review-core/DOCUMENTED-STANDARDS-CRITIC.md](../review-core/DOCUMENTED-STANDARDS-CRITIC.md). **Hygiene critic** when manifest lists commits — [review-core/COMMIT-HYGIENE.md](../review-core/COMMIT-HYGIENE.md). See [review-core/BLIND-REVIEW.md](../review-core/BLIND-REVIEW.md) and [review-core/ALTERNATIVES.md](../review-core/ALTERNATIVES.md).
+**Full tribunal:** **Alternatives** critic required; **Documented standards** and **Operational Reviewer** for substantive changes; **Hygiene** when manifest lists commits — [BLIND-REVIEW.md](../review-core/BLIND-REVIEW.md), [ALTERNATIVES.md](../review-core/ALTERNATIVES.md).
+
+**Light tribunal:** reduced roster per [TRIVIAL.md](../review-core/TRIVIAL.md#light-tribunal); still ≥2 parallel blind subagents.
 
 Publish scorecards to the user after tribunal and adversarial validation. Delivery begins only after the revised scorecard.
 
-**Completion criterion:** revised scorecard with adversarial verdicts on all Holds.
+**Completion criterion:** revised scorecard with adversarial verdicts on all Holds; roster matches `light` | `full`.
 
 ### 6. Deliver findings
 
@@ -81,9 +88,10 @@ For `github-pr`, release every source this review created per [PR-SOURCE.md](PR-
 ## Checklist
 
 ```
-- [ ] Target selected; exact diff source recorded
+- [ ] Target selected; live API + local pin/source per PR-SOURCE (github-pr)
+- [ ] Simple PR check recorded (stats + rationale; light | full)
 - [ ] Ticket/AC + sibling paths + intel brief + Standards sources
-- [ ] review-core: blind critics (≥2 lenses; alternatives required; documented-standards critic or trivial skip; hygiene run or skip noted)
+- [ ] review-core: parallel blind critics; roster matches light | full
 - [ ] review-core: first tribunal scorecard
 - [ ] review-core: adversarial validation + revised scorecard
 - [ ] Target-specific delivery complete

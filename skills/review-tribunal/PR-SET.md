@@ -5,14 +5,14 @@ A **review set** is the PRs one review covers; each member is an **item**, keyed
 ## Membership
 
 - **User-supplied PRs** — two or more PRs in the request form the set; review them together, across repositories if needed, without asking which one to choose.
-- **Discovered PRs** — a PR surfaced by a ticket link, PR body, or contract trace joins only after the user approves. Ask once per PR, naming the PR, where it surfaced, and what it would add. Until approved it is read-only context (read with `gh`, no checkout): no manifest, and no finding or comment is attributed to it.
+- **Discovered PRs** — a PR surfaced by a ticket link, PR body, or contract trace joins only after the user approves. Ask once per PR, naming the PR, where it surfaced, and what it would add. Until approved it is read-only context (live API read only, no checkout): no manifest, and no finding or comment is attributed to it.
 - **PR with a local diff** — the target choice in [SKILL.md](SKILL.md) Step 1 still applies.
 
 **Completion criterion:** every PR the user supplied is an item; every discovered PR is approved (item) or declined (context only).
 
 ## Per-item intake
 
-Run Step 1 for each item separately: `gh` metadata, existing reviews, commits, and source selection per [PR-SOURCE.md](PR-SOURCE.md). Each item gets its own manifest, diff, and source; items stay separate end to end.
+Run Step 1 for each item separately: live API metadata, existing reviews, commits, and source selection per [PR-SOURCE.md](PR-SOURCE.md). Each item gets its own manifest, diff, and source; items stay separate end to end.
 
 **Completion criterion:** every item has a manifest with a verified source, and any pending review of the user's on that PR is noted for resolution before posting ([GITHUB-REVIEW.md](GITHUB-REVIEW.md)).
 
