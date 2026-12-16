@@ -16,17 +16,19 @@ Renovate dashboard rows, open dependency PR descriptions, and upstream release n
 
 ## Check runs
 
-**Baseline**, **Verify**, and **Close out** all run the repo's documented quality and test commands **verbatim** and **uncached**: same scripts, flags, and scope CI uses. When a run goes **red**, fix the code or **block**; the invocation stays as documented (no script edits, env shortcuts, glob excludes, narrowed file lists, or filters), unless the human explicitly configures automation that way.
+**Baseline**, **Verify**, and **Close out** all run the repo's documented quality and test commands **verbatim** and **uncached**: same scripts, flags, and scope CI uses. Capture full stdout and stderr; no grep, tail, or filters that hide warnings. When a run goes **red**, fix the code or **block**; the invocation stays as documented (no script edits, env shortcuts, glob excludes, narrowed file lists, or output filters), unless the human explicitly configures automation that way.
 
 | Result | Meaning |
 |--------|---------|
-| **green** | The full required commands passed. |
+| **green** | Every required command exited zero. Warnings may still be present. |
 | **partial** | A subset or filtered run; state what was omitted. Never reported as **green**. |
 | **red** | A required command failed. |
 | **unavailable** | Tooling missing after restore/install per repo docs, or the environment refuses the command — record the refusal on the **ledger**. A substitute command is allowed only when it covers the same requirement, policy permits it, and the user authorizes when required. |
 | **untested** | Live-service, browser, device, or release behavior outside the required checks; reported as a limitation, not a blocker. |
 
-Record commands, results, and limits on the **ledger** for every run. Attribute each failure to the **baseline** or one **lap**, never both; attribution is bookkeeping and waives nothing. Baseline **red** from **unavailable** checks is inherited limitation, not lap regression.
+**Warnings** — from **Baseline**, record build and test warnings per command on the **ledger**. On each **Verify**, diff lap output against that baseline; a warning that appears only after the bump is a **finding** (fix in **Fix**, record on the **ledger** with cause, or **block**). Inherited baseline warnings stay inherited.
+
+Record commands, results, limits, and warning diffs on the **ledger** for every run. Attribute each failure to the **baseline** or one **lap**, never both; attribution is bookkeeping and waives nothing. Baseline **red** from **unavailable** checks is inherited limitation, not lap regression.
 
 ## Ledger
 
@@ -36,7 +38,7 @@ The **ledger** has one entry per dashboard proposal and open dependency PR: pack
 |--------|---------|
 | `todo` | Research or implementation not started. |
 | `in-progress` | Work remains that the agent can perform. |
-| `applied` | Committed, **green** at its own revision (or **unavailable** where the environment blocked required checks), with `research.gate` `ready` at commit time. |
+| `applied` | Committed, **green** at its own revision (or **unavailable** where the environment blocked required checks), no unaddressed new warnings vs **Baseline**, with `research.gate` `ready` at commit time. |
 | `superseded` / `excluded` | No action needed, with evidence or user instruction. |
 | `blocked` | A specific external dependency, required authorization, or diagnosed failure prevents further progress. The entry names the evidence, what was attempted, why no independent work remains, and who or what can unblock it. |
 
@@ -59,7 +61,7 @@ Every entry slated for a lap carries a **`research`** block (shape is normative;
 ## Inventory
 
 1. **Environment** — read branch, working tree, package manager, repo instructions, and documented check commands. Use the requested branch or create a local branch from the requested base. Keep untracked and WIP files exactly as found.
-2. **Baseline** — run the checks per **Check runs** before any lap.
+2. **Baseline** — run the checks per **Check runs** before any lap; capture the warning set on the **ledger**.
 3. **Baseline repair** — on **red**, diagnose. A defect fixable within the requested scope (including tracked config the checks need, such as ignore lists) is repaired, the full commands re-run, and the repair lands as its own commit before lap 1. A pre-existing or Renovate-unrelated failure is still in scope. Only an explicitly out-of-scope or unavailable fix is `blocked`: name it on the **ledger**, report the inherited **red**, keep every gate in force, and continue all other inventory work.
 4. **Dashboard** — read the full Renovate dashboard and every open Renovate PR and branch (GitHub MCP, or another authorized read-only GitHub interface) into the **ledger**. Dashboard state may differ from this branch.
 5. **Gates** — add rate limits, checks, edited branches, and majors. Distinguish failed, pending, and absent remote checks; a failure the baseline reproduces goes to **Baseline repair**, not "pending". Respect genuine pending checks and Renovate policy. Ask before bypassing a gate, changing dashboard controls, or rebasing an edited branch.
@@ -119,9 +121,9 @@ Land the compatibility change Research named, in the lap's commit. Read peer con
 
 Starts after this lap's `research.gate` is `ready`. Run **Check runs** on this lap's state, plus focused checks for boundaries Research flagged. Prove each lap at its own revision (an isolated checkout when validating an earlier commit).
 
-On **red**, stop the lap: reproduce, compare to the **baseline**, separate **unavailable** environment limits from regression, apply a narrow fix, rerun the full commands.
+On **red**, stop the lap: reproduce, compare to the **baseline**, separate **unavailable** environment limits from regression, apply a narrow fix, rerun the full commands. On **green** with new **findings**, stop until **Fix** addresses them or the entry is `blocked`.
 
-**Done:** this lap is **green**, or checks are **unavailable** with the refusal on the **ledger**, or the entry is `blocked` with a diagnosed failure.
+**Done:** this lap is **green** with no unaddressed new warnings vs **Baseline**, or checks are **unavailable** with the refusal on the **ledger**, or the entry is `blocked` with a diagnosed failure.
 
 ### Commit
 
@@ -135,7 +137,7 @@ When commit signing is **unavailable**, commit without signing and record that o
 
 ## Automation
 
-Script apply, lockfile regen, **Check runs**, and commit mechanics only after the target lap's `research.gate` is `ready`. One apply→commit lap per script invocation; halt before apply when any lap in a batch lacks `ready` research; halt on first **red** with the tree left failing. Research, **verdict**, fix design, and ledger evidence stay with the agent.
+Script apply, lockfile regen, **Check runs**, and commit mechanics only after the target lap's `research.gate` is `ready`. Echo full check output; halt on first **red** or first new warning **finding** vs **Baseline**. One apply→commit lap per script invocation; halt before apply when any lap in a batch lacks `ready` research. Research, **verdict**, fix design, warning diffs, and ledger evidence stay with the agent.
 
 ## Close out
 
