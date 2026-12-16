@@ -12,9 +12,7 @@ Agents write commit subjects that restate the diff ("add validation to form", "u
 
 Install when agents write commits for you and you want messages that earn their place in `git log`, not just describe the patch.
 
-```bash
-npx skills add lucavb/skills --skill writing-commit-messages
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/writing-commit-messages). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Wiring parent workflows
 

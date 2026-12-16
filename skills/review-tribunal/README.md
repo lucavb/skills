@@ -14,12 +14,7 @@ PR reviews pin each head SHA and read from a clean matching checkout, else an is
 
 Install when you want adversarial review of an open PR or several related PRs, `main...HEAD`, a commit range, or working-tree changes — including “is there a cleaner way?” alternatives findings.
 
-```bash
-npx skills add lucavb/skills --skill review-core \
-  -a cursor -a claude-code -a codex -a opencode -a zed -g -y
-npx skills add lucavb/skills --skill review-tribunal \
-  -a cursor -a claude-code -a codex -a opencode -a zed -g -y
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/review-tribunal). Install **review-core** and **review-tribunal** together; the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md#pr-or-local-diff-tribunal) has install commands and agent flags. Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

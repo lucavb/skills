@@ -17,14 +17,9 @@ Not usually installed alone. Parent skills set `mode`:
 
 In [lucavb/skills](https://github.com/lucavb/skills), **local review** means this skill (direct run) or review-tribunal with `local-diff`. Edits belong in this repo’s `skills/review-core/`, not downstream installs.
 
-Install directly for a blind local review, or as a **dependency** of review-tribunal or ticket-to-pr-pipeline:
+Install directly for a blind local review, or as a **dependency** of review-tribunal or ticket-to-pr-pipeline.
 
-```bash
-npx skills add lucavb/skills --skill review-core -g -y
-npx skills add lucavb/skills --skill review-tribunal -g -y
-# or
-npx skills add lucavb/skills --skill ticket-to-pr-pipeline -g -y
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/review-core). Pair with a parent skill; the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md#which-skill) has install commands and agent flags. Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

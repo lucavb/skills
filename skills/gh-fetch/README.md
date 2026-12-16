@@ -17,9 +17,7 @@ Command table adapted from [retlehs/gh-fetch](https://github.com/retlehs/gh-fetc
 
 Install when agents should reach GitHub through `gh` or local checkout instead of WebFetch.
 
-```bash
-npx skills add lucavb/skills --skill gh-fetch
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/gh-fetch). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Examples
 

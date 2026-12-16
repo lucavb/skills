@@ -21,9 +21,7 @@ Enforces a **round-trip edit**: fetch full ADF → edit in JSON files → valida
 
 Install when you create or edit Jira stories with table-based templates, fix ticket typos in ADF descriptions, or see flattened Requirements/AC after agent edits.
 
-```bash
-npx skills add lucavb/skills --skill atlassian-jira-adf-formatting
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/atlassian-jira-adf-formatting). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

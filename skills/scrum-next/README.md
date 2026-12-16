@@ -12,9 +12,7 @@ Triages the active sprint and open PRs with evidence from Jira and GitHub. Surfa
 
 Install when you ask what to work on next, what is next on the board, or want a single actionable Jira task or PR review chosen for you.
 
-```bash
-npx skills add lucavb/skills --skill scrum-next
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/scrum-next). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

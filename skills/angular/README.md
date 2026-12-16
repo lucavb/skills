@@ -18,9 +18,7 @@ Zoneless Angular 22 conventions:
 
 Install when working in an Angular repo whose `AGENTS.md` documents this stack.
 
-```bash
-npx skills add lucavb/skills --skill angular
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/angular). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Branches
 

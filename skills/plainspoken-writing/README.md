@@ -27,9 +27,7 @@ Install when you want a deliberate final pass over drafted or revised prose.
 The skill is manually invoked, so it will not alter ordinary agent responses
 unless you call `plainspoken-writing`.
 
-```bash
-npx skills add lucavb/skills --skill plainspoken-writing
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/plainspoken-writing). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

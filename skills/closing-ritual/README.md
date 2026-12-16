@@ -12,9 +12,7 @@ Before work is accepted, the agent self-reports **doubts** (least-confident item
 
 Install when you want a structured self-report before accepting agent work — invoke with "wrap up", "closing ritual", or "before I accept this".
 
-```bash
-npx skills add lucavb/skills --skill closing-ritual
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/closing-ritual). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

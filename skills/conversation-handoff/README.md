@@ -12,9 +12,7 @@ Produces a copy-pasteable handoff with the focus, evidence-backed context, links
 
 Install when you regularly split tangents into new chats, or reset degraded conversations.
 
-```bash
-npx skills add lucavb/skills --skill conversation-handoff
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/conversation-handoff). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

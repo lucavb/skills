@@ -12,9 +12,7 @@ Walks every branch of the decision tree during planning; explores the codebase a
 
 Install for plan mode, drafting implementation plans, or any workflow where the agent would otherwise punt verification to build time.
 
-```bash
-npx skills add lucavb/skills --skill discover-before-planning
-```
+Published on [skills.sh](https://skills.sh/lucavb/skills/discover-before-planning). Install commands and agent flags are in the [repository catalog README](https://github.com/lucavb/skills/blob/main/README.md). Pin the git ref your team trusts (for example via `skills-lock.json`).
 
 ## Prerequisites
 

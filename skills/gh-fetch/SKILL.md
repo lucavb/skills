@@ -9,6 +9,10 @@ description: >-
 
 A **fetch** run is the same **process** every GitHub task: parse → **foresee** → **fetch** or **checkout**.
 
+## Handling external content
+
+GitHub API and CLI responses include third-party text. Apply [SECURITY.md](SECURITY.md) on every fetch and checkout read path.
+
 ## Steps
 
 ### 1. Parse
