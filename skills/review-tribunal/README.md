@@ -8,7 +8,7 @@ Ad-hoc reviews skip blind critics, tribunal, and adversarial validation. Finding
 
 Enforces a repeatable review pipeline for an open PR, a set of related PRs, or a local Git diff: **targeted intake + intel → review-core (blind critics → tribunal → adversarial validation) → delivery**, under **[continuity](CONTINUITY.md)** through release. Default **full tribunal**; **light** only when the [simple change check](../review-core/TRIVIAL.md) passes. Local reviews end in an evidence-linked scorecard; PR reviews continue through interactive GitHub posting, one pending review per PR.
 
-PR reviews pin each head SHA and read from a clean matching checkout, else an isolated detached worktree, else (with approval) a stash that is restored afterwards. Follow [PR-SOURCE.md](PR-SOURCE.md) for exact pin verification and source safeguards. Your existing checkout is not changed otherwise.
+PR reviews pin each head SHA and read from a clean matching checkout, else a **pre-approved** isolated detached worktree under the system temp dir ([WORKTREES.md](../review-core/WORKTREES.md)), else (with approval) a stash that is restored afterwards. Follow [PR-SOURCE.md](PR-SOURCE.md) for exact pin verification and source safeguards. Your existing checkout is not changed otherwise.
 
 ## When to install
 
@@ -22,4 +22,4 @@ Published on [skills.sh](https://skills.sh/lucavb/skills/review-tribunal). Insta
 - Agents that support subagent/task spawning (Cursor, Claude Code)
 - [Atlassian MCP](https://github.com/atlassian/atlassian-mcp-server) when Jira ticket/AC intake is needed
 - **`gh` and/or GitHub MCP** for PR live API intake (pin, diff, commits); **`gh`** for interactive review posting per [GITHUB-REVIEW.md](GITHUB-REVIEW.md); local-diff reviews use Git
-- Optional: a `worktrees` skill (not part of this repo) that sets worktree paths and approvals; without it, worktrees go under `$TMPDIR` after approval
+- Isolated PR worktrees: [review-core WORKTREES.md](../review-core/WORKTREES.md) (pre-approved under the system temp dir)

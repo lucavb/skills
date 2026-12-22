@@ -19,5 +19,5 @@ Stop only at a real blocker; name the step, what failed, and what remains.
 |---------|----------------|
 | No live API route can verify the pin before and after the diff | `gh` denied while MCP supplies pin/diff/commits |
 | Pin commit unavailable after PR-SOURCE local routes | Large file count or slow critics |
-| User declined worktree/stash when required | |
+| User declined stash when required | |
 | Cannot run git reads critics need at pinned `Repo` | |

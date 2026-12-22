@@ -25,3 +25,5 @@ Published on [skills.sh](https://skills.sh/lucavb/skills/review-core). Pair with
 
 - Agents that support subagent/task spawning (Cursor, Claude Code)
 - Caller provides ticket/AC context (or N/A) and an exact diff source manifest
+
+PR parents may use a temp-dir detached worktree for pin reads — [WORKTREES.md](WORKTREES.md).

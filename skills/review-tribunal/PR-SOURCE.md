@@ -36,11 +36,8 @@ A verified commit object does not prove its tree and blob objects are present. I
 Take the first source that applies after the exact pin has been verified:
 
 1. **Reuse** (`REUSED_CHECKOUT`) — `git status --porcelain --untracked-files=all` is empty, no merge/rebase/cherry-pick is in progress, and `git rev-parse HEAD` equals the verified pin. Read in place.
-2. **Detached worktree** (`DETACHED_WORKTREE`) — when the verified pin object is available, run `git worktree add --detach {path} {pin}`. No fetch is needed when the object is already local. The existing checkout stays untouched.
-   - Follow the `worktrees` skill for path and approval; creation needs explicit approval. Without that skill, ask for approval and place the worktree outside the repository (`$TMPDIR/review-{repo}-{n}`).
-   - The approval request lists each path, each pin, and every file the skill will modify in the repository (such as ignore blocks).
-   - One request may cover every worktree of a set.
-   - Declined approval or an unavailable exact pin makes the worktree *not feasible*. An unavailable pin also blocks stash; first obtain the exact object from another available route.
+2. **Detached worktree** (`DETACHED_WORKTREE`) — when the verified pin object is available, create a **pre-approved** worktree per [WORKTREES.md](../review-core/WORKTREES.md). No fetch is needed when the object is already local. The existing checkout stays untouched.
+   - An unavailable exact pin makes the worktree *not feasible*; obtain the exact object from another available route before stash.
 3. **Stash** (`STASHED_CHECKOUT`) — only when a worktree is not feasible, the exact pin object has been verified locally, and the user has explicitly approved.
 
 ### Outcomes
@@ -87,7 +84,7 @@ A checkout holds one pin at a time. Submodules, an in-progress operation, or a s
 
 Run after delivery ends or the review is abandoned. Only sources this review created are released; a reused checkout needs nothing.
 
-**Worktree.** Check `git -C {path} status --porcelain --untracked-files=all` and `git -C {path} rev-parse HEAD`. A dirty worktree or a moved HEAD is reported and left for the user. A clean worktree at the pin goes into one batched removal request per the `worktrees` skill; remove it after approval.
+**Worktree.** Remove each created worktree per [WORKTREES.md § Pre-approved remove](../review-core/WORKTREES.md#pre-approved-remove).
 
 **Stash.**
 
@@ -99,4 +96,4 @@ Run after delivery ends or the review is abandoned. Only sources this review cre
 
 On any conflict or mismatch in steps 1–4, stop, report the state, and leave the stash intact; the user's changes stay in the stash until they decide.
 
-**Completion criterion:** every created worktree is removed with approval or reported as retained with a reason; every stash is restored and dropped, or reported with its SHA; the report names each source path and its final state.
+**Completion criterion:** every created worktree meets [WORKTREES.md § Pre-approved remove](../review-core/WORKTREES.md#pre-approved-remove); every stash is restored and dropped, or reported with its SHA; the report names each source path and its final state.

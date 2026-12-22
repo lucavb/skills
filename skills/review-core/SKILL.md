@@ -51,7 +51,7 @@ Commit SHAs: {LIST | N/A}
 Commit commands: {commands that produced the list | N/A}
 ```
 
-The three source fields are `N/A` for `local-diff` (its tree is read in place); for a GitHub PR, [PR-SOURCE.md](../review-tribunal/PR-SOURCE.md) defines them. Several PRs reviewed together carry one manifest each: [REVIEW-SET.md](REVIEW-SET.md).
+The three source fields are `N/A` for `local-diff` (its tree is read in place); for a GitHub PR, [PR-SOURCE.md](../review-tribunal/PR-SOURCE.md) defines them. When `Source mode` is `DETACHED_WORKTREE`, path and pre-approved create/remove follow [WORKTREES.md](WORKTREES.md). Several PRs reviewed together carry one manifest each: [REVIEW-SET.md](REVIEW-SET.md).
 
 ## Standards discovery
 

@@ -106,7 +106,7 @@ npx skills update
 - **Jira skills** (`refining-jira-tickets`, `story-point-estimation`, `atlassian-jira-adf-formatting`, `scrum-next`, `ticket-to-pr-pipeline`): [Atlassian MCP](https://github.com/atlassian/atlassian-mcp-server) configured in your agent.
 - **review-core**, **ticket-to-pr-pipeline**, **review-tribunal**: agents that support subagent/task spawning (Cursor, Claude Code).
 - **scrum-next**, **ticket-to-pr-pipeline**: GitHub CLI (`gh`) for PR state and creation.
-- **review-tribunal**: GitHub CLI (`gh`) only for PR intake and posting; local-diff reviews use Git. A separate `worktrees` skill (not in this repo) enables isolated PR worktrees.
+- **review-tribunal**: GitHub CLI (`gh`) only for PR intake and posting; local-diff reviews use Git. Isolated PR worktrees are **pre-approved** per [review-core WORKTREES.md](skills/review-core/WORKTREES.md).
 - **gh-fetch**: GitHub CLI (`gh`) authenticated for fetch and clone.
 - **renovate-librarian**: GitHub MCP or GitHub CLI (`gh`) for Renovate PRs and dashboard state; local package-manager tooling for lockfiles and checks.
 
